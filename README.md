@@ -105,6 +105,7 @@ Formatting is enforced by [Spotless](https://github.com/diffplug/spotless), boun
 
 Rules are deliberately surgical: import order, unused-import removal, trailing whitespace, and
 a final newline. No full formatter is applied, so the history stays readable.
+Spotless runs from `backend/` and checks only what lives there.
 
 ## Status
 
