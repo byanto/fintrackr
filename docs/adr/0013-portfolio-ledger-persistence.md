@@ -175,7 +175,7 @@ exactly one type and the data of that type.
 - Whether the read side can be checked by the compiler without a sealed entity hierarchy.
 - Integration tests start with an empty database, so they do not prove that rows written before a
   migration are still readable after it.
-- When `Sell` lands: if feat(portfolio): persist the portfolio aggregate through a JPA adapter`remainingQuantity` is stored, acquisition rows are no longer append-only
+- When `Sell` lands: if `remainingQuantity` is stored, acquisition rows are no longer append-only
   and the adapter needs an update path for them.
 - When the asset model (ADR-006) exists, the quantity's kind should come from the asset.
 - The aggregate loads the whole ledger. If that becomes slow, the fix is in the aggregate (load
