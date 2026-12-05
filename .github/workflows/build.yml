@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -25,6 +28,7 @@ jobs:
           java-version: '21'
           distribution: temurin
           cache: maven # Cache Maven dependencies for faster builds
+          cache-dependency-path: backend/pom.xml
 
       - name: Build with Maven
         run: ./mvnw -B verify
