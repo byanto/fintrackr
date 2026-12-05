@@ -66,10 +66,13 @@ Key decisions are recorded as ADRs in [docs/adr](docs/adr):
 You need JDK 21 and Docker (tests and dev-time runs use Testcontainers).
 The Maven Wrapper handles the rest.
 
+The backend lives in `backend/`; run the commands below from that folder.
+
 The project is built domain-first and test-first. The test suite is currently
 the best way to see it work:
 
 ```
+cd backend
 ./mvnw test
 ```
 
@@ -102,6 +105,7 @@ Formatting is enforced by [Spotless](https://github.com/diffplug/spotless), boun
 
 Rules are deliberately surgical: import order, unused-import removal, trailing whitespace, and
 a final newline. No full formatter is applied, so the history stays readable.
+Spotless runs from `backend/` and checks only what lives there.
 
 ## Status
 
