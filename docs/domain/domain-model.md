@@ -38,7 +38,7 @@ Terms in this section have *precise* meanings in code and conversation. Use them
 | **Acquisition Selection Strategy** | The rule that decides which Acquisition(s) a Sell consumes: FIFO, LIFO, Highest Cost, Lowest Cost, or Manual (user-specified).                                                                                        |
 | **Fee Structure**                  | The buy and sell fee rates configured at the Broker Account level. Used to compute expected fees, which the user can override.                                                                                        |
 | **Cost Basis**                     | The per-lot purchase price including fees, used to compute realized P&L on sells.                                                                                                                                     |
-| **Realized P&L**                   | Profit or loss locked in by a Sell, computed per consumed Acquisition: `(sellPrice − acquisitionOpenPrice) × shares − allocatedFee`.                                                                                  |
+| **Realized P&L**                   | Profit or loss locked in by a Sell, computed per consumed Acquisition: `(sellPrice × shares − allocatedSellFee) − consumedCostBasis`. The consumed cost basis is the sold shares' part of the Acquisition's cost basis, buying fee included. How that part is rounded across several partial sells of one Acquisition is decided when Sell is built.                                                                                  |
 | **Per-Acquisition Total Return**   | Capital gain plus dividends received during the acquisition's holding period — the user's preferred performance metric.                                                                                               |
 
 ---
@@ -148,7 +148,7 @@ Holding (derived)
 
 | Value Object                                                                     | Shape                                 | Validation |
 |----------------------------------------------------------------------------------|---------------------------------------|---|
-| `AssetId(String value)`                                                          | Typed asset identity wrapping an ISIN | 12 chars; uppercase alphanumeric; ISO-6166 Luhn check digit; malformed → `llegalArgumentException` (ADR-011); equality over the ISIN |
+| `AssetId(String value)`                                                          | Typed asset identity wrapping an ISIN | 12 chars; uppercase alphanumeric; ISO-6166 Luhn check digit; malformed → `IllegalArgumentException` (ADR-011); equality over the ISIN |
 | `Money(BigDecimal amount, Currency currency)`                                    | All monetary values                   | amount ≥ 0 for balances; signed for deltas; rounding mode TBD (see ADR-007) |
 | `Quantity(BigDecimal value)`                                                     | Shares / units. Lives in the shared kernel: Brokerage's fee API (`computeBuyFee(quantity, price)`) is its second consumer (ADR-010 promotion rule) | value > 0 for transactions; ≥ 0 for derived state |
 | `Percentage(BigDecimal rate)`                                                    | Used for fee rates                    | 0 ≤ rate ≤ 1 |
@@ -185,9 +185,9 @@ All in business language. Each enforces its invariants internally before changin
 | `transferTo(targetPortfolioId, amount, date)`                      | Moves cash between portfolios under the same broker (preserves RDN total)                                                                                                                                                                                                                           |
 | `reconstitute(id, brokerAccountId, name, tradingBalance, transactions, acquisitions)` | **Not a business method — the persistence load door.** Rebuilds an existing Portfolio from storage: original ids preserved, stored `tradingBalance` restored verbatim (never recomputed from the ledger — ADR-004 amendment), ledger and acquisitions copied defensively. Validates only structural preconditions (non-null required fields); write-time invariants are deliberately skipped so rows written under earlier rules stay loadable. Callable only from the persistence adapter (ADR-009 amendment). |
 
-### 4.5 Domain events emitted
+### 4.5 Domain events (deferred)
 
-Typed events (Spring Modulith `@ApplicationModuleListener` consumers):
+No domain events are emitted in v1: nothing consumes them yet, and the cash sync runs in one transaction (ADR-003). This is the planned set for when a consumer appears (Spring Modulith `@ApplicationModuleListener`):
 
 - `BuyRecorded(portfolioId, acquisitionId, assetId, quantity, price, fee, date)`
 - `SellRecorded(portfolioId, sellId, assetId, allocations, pricePerShare, fee, date)`

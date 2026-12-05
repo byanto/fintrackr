@@ -66,7 +66,7 @@ Key decisions are recorded as ADRs in [docs/adr](docs/adr):
 You need JDK 21 and Docker (tests and dev-time runs use Testcontainers).
 The Maven Wrapper handles the rest.
 
-The project is built domain-first, test-first — the test suite is currently
+The project is built domain-first and test-first. The test suite is currently
 the best way to see it work:
 
 ```
@@ -93,7 +93,7 @@ Holdings cannot be read yet (see Status and Known limitations below).
 ### Code style
 
 Formatting is enforced by [Spotless](https://github.com/diffplug/spotless), bound to Maven's
-`validate` phase — a formatting violation fails the build before compilation, locally and in CI.
+`validate` phase, so a formatting violation fails the build before compilation, locally and in CI.
 
 ```bash
 ./mvnw spotless:apply    # fix violations

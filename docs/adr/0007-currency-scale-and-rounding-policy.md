@@ -46,7 +46,7 @@ BigDecimal raw = quantity.value().multiply(price.amount()).add(fee.amount()); //
 Money cost = Money.of(raw, price.currency());   // HALF_EVEN -> 8712
 ```
 
-The rule: **a monetary intermediate is math, not money.** Because every `Money` construction is a normalization checkpoint (see the Decision above), chaining two `Money`-returning operations to build one settled amount rounds twice and can drift by ±1 IDR. Keep the whole calculation in `BigDecimal` and cross into `Money` only at the boundary where the value becomes committed aggregate state. This is why `recordBuy` computes its cost delta inline in `BigDecimal` rather than via a `Money.multiply` helper (that helper was designed and then dropped in Session 12 for exactly this reason).
+The rule: **a monetary intermediate is math, not money.** Because every `Money` construction is a normalization checkpoint (see the Decision above), chaining two `Money`-returning operations to build one settled amount rounds twice and can drift by ±1 IDR. Keep the whole calculation in `BigDecimal` and cross into `Money` only at the boundary where the value becomes committed aggregate state. This is why `recordBuy` computes its cost delta inline in `BigDecimal` rather than via a `Money.multiply` helper (that helper was designed and then dropped for exactly this reason).
 
 ## Amendment — 2026-06-08: JavaMoney/JSR-354 considered and rejected; record confirmed
 

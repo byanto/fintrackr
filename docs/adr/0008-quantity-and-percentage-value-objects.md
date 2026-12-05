@@ -35,7 +35,7 @@ Two facts from ADR-006 constrain the choice:
 
 ### Supporting policy (reaffirmed, not new)
 
-The **fee amount recorded on a transaction is the source of truth** (expected-vs-actual; the actual recorded fee always wins). `FeeStructure`'s rate is a **pre-fill + reasonableness-check helper**, not a determinant of stored truth — which is *why* the rate's precision is non-critical. This restates domain-model §5.4 ("compute by default, allow override") and is consistent with Session 2's decision that the fee is computed in Brokerage / an application service and `recordBuy` receives a finished `Money`.
+The **fee amount recorded on a transaction is the source of truth** (expected-vs-actual; the actual recorded fee always wins). `FeeStructure`'s rate is a **pre-fill + reasonableness-check helper**, not a determinant of stored truth — which is *why* the rate's precision is non-critical. This restates domain-model §5.4 ("compute by default, allow override") and is consistent with the earlier decision that the fee is computed in Brokerage / an application service and `recordBuy` receives a finished `Money`.
 
 ## Alternatives Considered
 
