@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Real broker exports never belong in this repository. Only the invented sample is tracked.
+*.xlsx
+*.xls
+*.ods
+*.csv
+!samples/invented-dividends.xlsx
